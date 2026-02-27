@@ -51,6 +51,12 @@ RUN apt install -y python3
 # Create video group and add proper permissions
 RUN groupadd -g 44 video || true
 
+# Install librocdxg for WSL2 GPU support
+COPY librocdxg-build/lib/ /usr/local/lib/
+RUN ldconfig
+
+ENV HSA_ENABLE_DXG_DETECTION=1
+
 # Copy the complete sd-webui with the binary and installed dependencies
 COPY --from=builder /sd-webui /sd-webui
 

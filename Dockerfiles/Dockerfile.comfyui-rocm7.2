@@ -22,6 +22,12 @@ RUN  apt-get clean
 
 RUN rm -rf /var/lib/apt/lists/*
 
+# Install librocdxg for WSL2 GPU support
+COPY librocdxg-build/lib/ /usr/local/lib/
+RUN ldconfig
+
+ENV HSA_ENABLE_DXG_DETECTION=1
+
 # Copy ComfyUI repository and pre-built virtual environment
 WORKDIR /app
 
