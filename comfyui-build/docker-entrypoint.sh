@@ -66,23 +66,23 @@ fi
 
 # Set PyTorch index URL based on GPU_ARCH if specified
 echo "Configuring PyTorch index URL based on GPU_ARCH: $GPU_ARCH..."
-if [ "$GPU_ARCH" = "rocm7.1" ]; then
-    echo "Building ComfyUI with ROCm 7.1 (General)..."
-    PYTORCH_INDEX_URL="https://download.pytorch.org/whl/nightly/rocm7.1"
+if [ "$GPU_ARCH" = "rocm7.2" ]; then
+    echo "Building ComfyUI with ROCm 7.2 (General)..."
+    PYTORCH_INDEX_URL="https://download.pytorch.org/whl/nightly/rocm7.2"
 fi
 
 if [ "$GPU_ARCH" = "gfx110X" ]; then
-    echo "Building ComfyUI with ROCm 7.1 RDNA 3 (RX 7000 series)..."
+    echo "Building ComfyUI with ROCm 7.2 RDNA 3 (RX 7000 series)..."
     PYTORCH_INDEX_URL="https://rocm.nightlies.amd.com/v2/gfx110X-dgpu/"
 fi
 
 if [ "$GPU_ARCH" = "gfx1151" ]; then
-    echo "Building ComfyUI with ROCm 7.1 RDNA 3.5 (Strix halo/Ryzen AI Max+ 365)..."
+    echo "Building ComfyUI with ROCm 7.2 RDNA 3.5 (Strix halo/Ryzen AI Max+ 365)..."
     PYTORCH_INDEX_URL="https://rocm.nightlies.amd.com/v2/gfx1151/"
 fi
 
 if [ "$GPU_ARCH" = "gfx120X" ]; then
-    echo "Building ComfyUI with ROCm 7.1 RDNA 4 (RX 9000 series)..."
+    echo "Building ComfyUI with ROCm 7.2 RDNA 4 (RX 9000 series)..."
     PYTORCH_INDEX_URL="https://rocm.nightlies.amd.com/v2/gfx120X-all/"
 fi
 
@@ -96,8 +96,8 @@ pip install --upgrade pip
 echo "Installing PyTorch with ROCm support..."
 # Check if PYTORCH_INDEX_URL is set, if not, use default
 if [ -z "${PYTORCH_INDEX_URL}" ]; then
-    echo "Warning: No specific GPU architecture detected, using default ROCm 7.1..."
-    PYTORCH_INDEX_URL="https://download.pytorch.org/whl/nightly/rocm7.1"
+    echo "Warning: No specific GPU architecture detected, using default ROCm 7.2..."
+    PYTORCH_INDEX_URL="https://download.pytorch.org/whl/nightly/rocm7.2"
 fi
 
 

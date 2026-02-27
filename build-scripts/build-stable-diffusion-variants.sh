@@ -64,11 +64,11 @@ for gfx_name in "${!GFX_ARCHITECTURES[@]}"; do
     image_tag="${REGISTRY}/${BASE_IMAGE_NAME}:${gfx_name}"
     
     print_step "Building for ${gfx_name} - ${architecture_desc}..."
-    echo -e "${YELLOW}Command: podman build -t ${image_tag} --build-arg GFX_NAME=${gfx_name} -f ${Dockerfiles_DIR}/Dockerfile.stable-diffusion.cpp-rocm7.1 --load .${NC}"
+    echo -e "${YELLOW}Command: podman build -t ${image_tag} --build-arg GFX_NAME=${gfx_name} -f ${Dockerfiles_DIR}/Dockerfile.stable-diffusion.cpp-rocm7.2 --load .${NC}"
     
     if podman build -t "${image_tag}" \
         --build-arg GFX_NAME="${gfx_name}" \
-        -f "${Dockerfiles_DIR}/Dockerfile.stable-diffusion.cpp-rocm7.1" \
+        -f "${Dockerfiles_DIR}/Dockerfile.stable-diffusion.cpp-rocm7.2" \
         --load \
         .; then
         print_success "Built ${image_tag} successfully"

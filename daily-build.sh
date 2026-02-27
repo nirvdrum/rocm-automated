@@ -63,8 +63,8 @@ GPU_VARIANTS=(
 
 # Base images configuration
 declare -A BASE_IMAGES
-BASE_IMAGES[comfyui-rocm7.1]="Dockerfile.comfyui-rocm7.1"
-BASE_IMAGES[stable-diffusion.cpp-rocm7.1]="Dockerfile.stable-diffusion.cpp-rocm7.1"
+BASE_IMAGES[comfyui-rocm7.2]="Dockerfile.comfyui-rocm7.2"
+BASE_IMAGES[stable-diffusion.cpp-rocm7.2]="Dockerfile.stable-diffusion.cpp-rocm7.2"
 
 #############################################################################
 # Functions
@@ -366,7 +366,7 @@ build_gpu_variant() {
     print_progress "Building ${gfx_arch} variant..."
     
     if docker buildx build \
-        --file "Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.1" \
+        --file "Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.2" \
         --platform linux/amd64 \
         $build_args \
         $tag_args \

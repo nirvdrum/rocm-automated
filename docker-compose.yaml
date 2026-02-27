@@ -29,7 +29,7 @@ services:
     security_opt:
       - "label=disable"
   ollama:
-    image: getterup/ollama-rocm7.1:latest
+    image: getterup/ollama-rocm7.2:latest
     container_name: ollama
     ports:
       - "11434:11434"
@@ -65,7 +65,7 @@ services:
       - seccomp=unconfined
       - label=disable
   stable-diffusion.cpp:
-    image: getterup/stable-diffusion.cpp-rocm7.1:gfx1151
+    image: getterup/stable-diffusion.cpp-rocm7.2:gfx1151
     container_name: stable-diffusion.cpp
     ports:
       - "7860:7860"
@@ -101,13 +101,13 @@ services:
       - seccomp=unconfined
       - label=disable
   comfyui:
-    image: docker.io/getterup/comfyui-rocm7.1:latest
+    image: docker.io/getterup/comfyui-rocm7.2:latest
     container_name: comfyui
     environment:
       - HIP_VISIBLE_DEVICES=0
       - ROCR_VISIBLE_DEVICES=0
       - COMFYUI_ENABLE_ROCM=True
-      - GPU_ARCH=rocm7.1
+      - GPU_ARCH=rocm7.2
       - PYTORCH_TUNABLEOP_ENABLED=0
       - MIOPEN_FIND_MODE=1
       - AMD_SERIALIZE_KERNEL=1

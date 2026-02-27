@@ -19,7 +19,7 @@ on:
 env:
   REGISTRY: docker.io
   REGISTRY_USER: getterup
-  ROCM_VERSION: "7.1"
+  ROCM_VERSION: "7.2"
 
 jobs:
   # Generate build matrix and metadata

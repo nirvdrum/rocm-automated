@@ -1,5 +1,5 @@
 # ComfyUI with ROCm support for different AMD GPU architectures
-FROM rocm/dev-ubuntu-24.04:7.1-complete AS default
+FROM rocm/dev-ubuntu-24.04:7.2-complete AS default
 
 RUN apt-get update
 
@@ -9,7 +9,7 @@ RUN apt-get install -y ca-certificates libvulkan1 git python3-venv python3-full 
 
 # Install ROCm libraries required for PyTorch and ComfyUI
 #RUN apt-get install -y migraphx
- 
+
 #install dependencies for libgthread
 #RUN apt-get install -y \
 #       libglib2.0-0 libgthread-2.0-0 libgtk-3-0 libgdk-pixbuf2.0-0 \
@@ -21,7 +21,6 @@ RUN apt-get install -y ca-certificates libvulkan1 git python3-venv python3-full 
 RUN  apt-get clean
 
 RUN rm -rf /var/lib/apt/lists/*
-
 
 # Copy ComfyUI repository and pre-built virtual environment
 WORKDIR /app

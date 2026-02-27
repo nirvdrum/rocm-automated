@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# ROCm 7.1 podman Build and Push Script
-# Builds and pushes fedora-rocm7.1, ollama-rocm7.1, stable-diffusion.cpp-rocm7.1, and comfyui-rocm7.1 images
+# ROCm 7.2 podman Build and Push Script
+# Builds and pushes fedora-rocm7.2, ollama-rocm7.2, stable-diffusion.cpp-rocm7.2, and comfyui-rocm7.2 images
 
 set -e
 
@@ -15,13 +15,13 @@ NC='\033[0m' # No Color
 
 # Configuration
 REGISTRY="docker.io/getterup"
-FEDORA_IMAGE="fedora-rocm7.1"
-OLLAMA_IMAGE="ollama-rocm7.1"
-COMFYUI_IMAGE="comfyui-rocm7.1"
+FEDORA_IMAGE="fedora-rocm7.2"
+OLLAMA_IMAGE="ollama-rocm7.2"
+COMFYUI_IMAGE="comfyui-rocm7.2"
 Dockerfiles_DIR="./Dockerfiles"
 
 echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}    ROCm 7.1 podman Build Script      ${NC}"
+echo -e "${BLUE}    ROCm 7.2 podman Build Script      ${NC}"
 echo -e "${BLUE}========================================${NC}"
 echo ""
 
@@ -65,30 +65,30 @@ else
     print_success "Repository already exists, skipping clone"
 fi
 
-print_step "Building Ollama ROCm 7.1 image..."
+print_step "Building Ollama ROCm 7.2 image..."
 echo -e "${YELLOW}Command: podman build -t ${OLLAMA_IMAGE}:latest --build-arg FLAVOR=rocm .${NC}"
 cd ollama-linux-amd-apu
 if podman build -t "${OLLAMA_IMAGE}:latest" --build-arg FLAVOR=rocm .; then
-    print_success "Ollama ROCm 7.1 image built successfully"
+    print_success "Ollama ROCm 7.2 image built successfully"
     cd ..
 else
-    print_error "Failed to build Ollama ROCm 7.1 image"
+    print_error "Failed to build Ollama ROCm 7.2 image"
     exit 1
 fi
 
-print_step "Tagging Ollama ROCm 7.1 image for registry..."
+print_step "Tagging Ollama ROCm 7.2 image for registry..."
 if podman tag "${OLLAMA_IMAGE}:latest" "${REGISTRY}/${OLLAMA_IMAGE}:latest"; then
     print_success "Tagged: ${REGISTRY}/${OLLAMA_IMAGE}:latest"
 else
-    print_error "Failed to tag Ollama ROCm 7.1 image"
+    print_error "Failed to tag Ollama ROCm 7.2 image"
     exit 1
 fi
 
-print_step "Pushing Ollama ROCm 7.1 image to registry..."
+print_step "Pushing Ollama ROCm 7.2 image to registry..."
 if podman push "${REGISTRY}/${OLLAMA_IMAGE}:latest"; then
     print_success "Pushed: ${REGISTRY}/${OLLAMA_IMAGE}:latest"
 else
-    print_error "Failed to push Ollama ROCm 7.1 image"
+    print_error "Failed to push Ollama ROCm 7.2 image"
     exit 1
 fi
 
@@ -98,28 +98,28 @@ echo ""
 echo -e "${BLUE}----------------------------------------${NC}"
 echo ""
 
-print_step "Building ComfyUI ROCm 7.1 image..."
-echo -e "${YELLOW}Command: podman build -t ${COMFYUI_IMAGE}:latest -f Dockerfiles/Dockerfile.comfyui-rocm7.1 .${NC}"
-if podman build -t "${COMFYUI_IMAGE}:latest" -f Dockerfiles/Dockerfile.comfyui-rocm7.1 .; then
-    print_success "ComfyUI ROCm 7.1 image built successfully"
+print_step "Building ComfyUI ROCm 7.2 image..."
+echo -e "${YELLOW}Command: podman build -t ${COMFYUI_IMAGE}:latest -f Dockerfiles/Dockerfile.comfyui-rocm7.2 .${NC}"
+if podman build -t "${COMFYUI_IMAGE}:latest" -f Dockerfiles/Dockerfile.comfyui-rocm7.2 .; then
+    print_success "ComfyUI ROCm 7.2 image built successfully"
 else
-    print_error "Failed to build ComfyUI ROCm 7.1 image"
+    print_error "Failed to build ComfyUI ROCm 7.2 image"
     exit 1
 fi
 
-print_step "Tagging ComfyUI ROCm 7.1 image for registry..."
+print_step "Tagging ComfyUI ROCm 7.2 image for registry..."
 if podman tag "${COMFYUI_IMAGE}:latest" "${REGISTRY}/${COMFYUI_IMAGE}:latest"; then
     print_success "Tagged: ${REGISTRY}/${COMFYUI_IMAGE}:latest"
 else
-    print_error "Failed to tag ComfyUI ROCm 7.1 image"
+    print_error "Failed to tag ComfyUI ROCm 7.2 image"
     exit 1
 fi
 
-print_step "Pushing ComfyUI ROCm 7.1 image to registry..."
+print_step "Pushing ComfyUI ROCm 7.2 image to registry..."
 if podman push "${REGISTRY}/${COMFYUI_IMAGE}:latest"; then
     print_success "Pushed: ${REGISTRY}/${COMFYUI_IMAGE}:latest"
 else
-    print_error "Failed to push ComfyUI ROCm 7.1 image"
+    print_error "Failed to push ComfyUI ROCm 7.2 image"
     exit 1
 fi
 

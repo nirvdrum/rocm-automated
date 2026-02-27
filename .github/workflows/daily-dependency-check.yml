@@ -32,7 +32,7 @@ jobs:
         echo "🔍 Checking Ubuntu base image updates..."
         
         # Get current Ubuntu version from Dockerfiles
-        CURRENT_UBUNTU=$(grep -E "^FROM.*ubuntu:" Dockerfiles/Dockerfile.comfyui-rocm7.1 | head -1 | cut -d: -f2 | cut -d' ' -f1)
+        CURRENT_UBUNTU=$(grep -E "^FROM.*ubuntu:" Dockerfiles/Dockerfile.comfyui-rocm7.2 | head -1 | cut -d: -f2 | cut -d' ' -f1)
         echo "Current Ubuntu version: $CURRENT_UBUNTU"
         
         # Check latest Ubuntu LTS digest
@@ -53,13 +53,13 @@ jobs:
         echo "🔍 Checking ROCm base image updates..."
         
         # Check for latest ROCm releases
-        ROCM_VERSION="7.1"
+        ROCM_VERSION="7.2"
         
         # Query Docker Hub for ROCm base image tags
         echo "Checking rocm/pytorch and rocm/dev-ubuntu images..."
         
         # Check if newer ROCm versions are available
-        ROCM_LATEST=$(curl -s "https://registry.hub.docker.com/v2/repositories/rocm/pytorch/tags?page_size=100" | grep -oP '"name":\s*"\K[0-9]+\.[0-9]+' | sort -V | tail -1 || echo "7.1")
+        ROCM_LATEST=$(curl -s "https://registry.hub.docker.com/v2/repositories/rocm/pytorch/tags?page_size=100" | grep -oP '"name":\s*"\K[0-9]+\.[0-9]+' | sort -V | tail -1 || echo "7.2")
         
         echo "Current ROCm version: $ROCM_VERSION"
         echo "Latest ROCm version: $ROCM_LATEST"

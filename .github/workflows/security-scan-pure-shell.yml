@@ -45,9 +45,9 @@ jobs:
         
     - name: Run Hadolint on ComfyUI Dockerfile
       run: |
-        echo "🔍 Scanning Dockerfile.comfyui-rocm7.1..."
-        if [ -f "Dockerfiles/Dockerfile.comfyui-rocm7.1" ]; then
-          hadolint Dockerfiles/Dockerfile.comfyui-rocm7.1 && echo "✅ ComfyUI Dockerfile passed" || echo "⚠️ Warnings found in ComfyUI Dockerfile"
+        echo "🔍 Scanning Dockerfile.comfyui-rocm7.2..."
+        if [ -f "Dockerfiles/Dockerfile.comfyui-rocm7.2" ]; then
+          hadolint Dockerfiles/Dockerfile.comfyui-rocm7.2 && echo "✅ ComfyUI Dockerfile passed" || echo "⚠️ Warnings found in ComfyUI Dockerfile"
         else
           echo "❌ ComfyUI Dockerfile not found"
         fi
@@ -55,9 +55,9 @@ jobs:
         
     - name: Run Hadolint on Stable Diffusion Dockerfile
       run: |
-        echo "🔍 Scanning Dockerfile.stable-diffusion.cpp-rocm7.1..."
-        if [ -f "Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.1" ]; then
-          hadolint Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.1 && echo "✅ Stable Diffusion Dockerfile passed" || echo "⚠️ Warnings found in Stable Diffusion Dockerfile"
+        echo "🔍 Scanning Dockerfile.stable-diffusion.cpp-rocm7.2..."
+        if [ -f "Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.2" ]; then
+          hadolint Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.2 && echo "✅ Stable Diffusion Dockerfile passed" || echo "⚠️ Warnings found in Stable Diffusion Dockerfile"
         else
           echo "❌ Stable Diffusion Dockerfile not found"
         fi
@@ -68,10 +68,10 @@ jobs:
     strategy:
       matrix:
         image:
-          - name: comfyui-rocm7.1
-            dockerfile: Dockerfile.comfyui-rocm7.1
-          - name: stable-diffusion.cpp-rocm7.1
-            dockerfile: Dockerfile.stable-diffusion.cpp-rocm7.1
+          - name: comfyui-rocm7.2
+            dockerfile: Dockerfile.comfyui-rocm7.2
+          - name: stable-diffusion.cpp-rocm7.2
+            dockerfile: Dockerfile.stable-diffusion.cpp-rocm7.2
     
     steps:
     - name: Manual checkout
@@ -394,8 +394,8 @@ jobs:
         echo "🔍 Analyzing Dockerfile base images..."
         
         DOCKERFILES=(
-          "Dockerfiles/Dockerfile.comfyui-rocm7.1"
-          "Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.1"
+          "Dockerfiles/Dockerfile.comfyui-rocm7.2"
+          "Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.2"
         )
         
         for dockerfile in "${DOCKERFILES[@]}"; do

@@ -1,6 +1,6 @@
 # GitHub Actions CI/CD
 
-This directory contains GitHub Actions workflows for automated building, testing, and releasing of the ROCm 7.1 container environment.
+This directory contains GitHub Actions workflows for automated building, testing, and releasing of the ROCm 7.2 container environment.
 
 ## 🎯 Quick Reference
 
@@ -105,8 +105,8 @@ Add these secrets in your GitHub repository settings:
 ## 📊 Build Matrix
 
 ### Base Images
-- `comfyui-rocm7.1` - ComfyUI with ROCm 7.1 support
-- `stable-diffusion.cpp-rocm7.1` - Stable Diffusion with ROCm 7.1
+- `comfyui-rocm7.2` - ComfyUI with ROCm 7.2 support
+- `stable-diffusion.cpp-rocm7.2` - Stable Diffusion with ROCm 7.2
 
 ### GPU Architecture Variants
 | GFX Architecture | GPU Series | Build Target |
@@ -232,7 +232,7 @@ act schedule -j build-base-images
 docker-compose config
 
 # Test Dockerfile syntax
-hadolint Dockerfiles/Dockerfile.comfyui-rocm7.1
+hadolint Dockerfiles/Dockerfile.comfyui-rocm7.2
 ```
 
 ## 📋 Maintenance

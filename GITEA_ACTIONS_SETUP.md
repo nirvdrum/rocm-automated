@@ -1,6 +1,6 @@
 # Gitea Actions Configuration Guide
 
-This guide explains how to set up and use the Gitea Actions workflows for the ROCm 7.1 container environment.
+This guide explains how to set up and use the Gitea Actions workflows for the ROCm 7.2 container environment.
 
 ## 🔧 Gitea Actions Setup
 

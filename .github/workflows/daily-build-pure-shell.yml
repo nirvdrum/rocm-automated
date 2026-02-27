@@ -60,11 +60,11 @@ jobs:
     strategy:
       matrix:
         image:
-          - name: comfyui-rocm7.1
-            dockerfile: Dockerfile.comfyui-rocm7.1
+          - name: comfyui-rocm7.2
+            dockerfile: Dockerfile.comfyui-rocm7.2
             context: .
-          - name: stable-diffusion.cpp-rocm7.1
-            dockerfile: Dockerfile.stable-diffusion.cpp-rocm7.1
+          - name: stable-diffusion.cpp-rocm7.2
+            dockerfile: Dockerfile.stable-diffusion.cpp-rocm7.2
             context: .
     
     steps:
@@ -579,7 +579,7 @@ jobs:
         fi
         
         docker buildx build \
-          --file Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.1 \
+          --file Dockerfiles/Dockerfile.stable-diffusion.cpp-rocm7.2 \
           --platform linux/amd64 \
           $BUILD_ARGS \
           $(for tag in $TAGS; do echo "--tag $tag"; done) \
@@ -650,8 +650,8 @@ jobs:
         
         # Check if images exist in registry (without pulling)
         IMAGES=(
-          "${{ env.REGISTRY }}/${{ env.REGISTRY_USER }}/comfyui-rocm7.1:latest"
-          "${{ env.REGISTRY }}/${{ env.REGISTRY_USER }}/stable-diffusion.cpp-rocm7.1:latest"
+          "${{ env.REGISTRY }}/${{ env.REGISTRY_USER }}/comfyui-rocm7.2:latest"
+          "${{ env.REGISTRY }}/${{ env.REGISTRY_USER }}/stable-diffusion.cpp-rocm7.2:latest"
         )
         
         for image in "${IMAGES[@]}"; do
@@ -699,8 +699,8 @@ jobs:
           echo "🐳 Images pushed to ${{ env.REGISTRY }}/${{ env.REGISTRY_USER }}/"
           echo "📋 Docker Compose configuration validated"
           echo "🏗️ Built images:"
-          echo "  - comfyui-rocm7.1:${{ needs.prepare.outputs.date }}"
-          echo "  - stable-diffusion.cpp-rocm7.1:${{ needs.prepare.outputs.date }}"
+          echo "  - comfyui-rocm7.2:${{ needs.prepare.outputs.date }}"
+          echo "  - stable-diffusion.cpp-rocm7.2:${{ needs.prepare.outputs.date }}"
           echo "  - 7 GPU-specific variants"
         elif [ "$SUCCESS_COUNT" -gt 0 ]; then
           echo "⚠️ Partial success - $SUCCESS_COUNT out of $TOTAL_COUNT jobs completed"

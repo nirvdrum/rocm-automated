@@ -1,6 +1,6 @@
-# ROCm 7.1 Automated Docker Environment
+# ROCm 7.2 Automated Docker Environment
 
-[![ROCm](https://img.shields.io/badge/ROCm-7.1-red.svg)](https://github.com/RadeonOpenCompute/ROCm)
+[![ROCm](https://img.shields.io/badge/ROCm-7.2-red.svg)](https://github.com/RadeonOpenCompute/ROCm)
 [![Docker](https://img.shields.io/badge/Docker-supported-blue.svg)](https://www.docker.com/)
 [![AMD GPU](https://img.shields.io/badge/AMD-GPU-green.svg)](https://www.amd.com/en/graphics)
 
@@ -8,13 +8,13 @@
 [![Security Scan](https://github.com/yourusername/rocm-automated/actions/workflows/security-scan.yml/badge.svg)](https://github.com/yourusername/rocm-automated/actions/workflows/security-scan.yml)
 [![Release](https://github.com/yourusername/rocm-automated/actions/workflows/release.yml/badge.svg)](https://github.com/yourusername/rocm-automated/actions/workflows/release.yml)
 
-A comprehensive Docker-based environment for running AI workloads on AMD GPUs with ROCm 7.1 support. This project provides optimized containers for Ollama LLM inference and Stable Diffusion image generation.
+A comprehensive Docker-based environment for running AI workloads on AMD GPUs with ROCm 7.2 support. This project provides optimized containers for Ollama LLM inference and Stable Diffusion image generation.
 
 Sponsored by https://shad-base.com
 
 ## 🚀 Features
 
-- **ROCm 7.1 Support**: Latest AMD GPU compute platform
+- **ROCm 7.2 Support**: Latest AMD GPU compute platform
 - **Ollama Integration**: Optimized LLM inference with ROCm backend
 - **Stable Diffusion**: AI image generation with AMD GPU acceleration
 - **Multi-GPU Support**: Automatic detection and utilization of multiple AMD GPUs
@@ -83,21 +83,21 @@ docker-compose up -d
 ## 🐳 Docker Images
 
 ### Available Prebuilt Images
-- **`getterup/ollama-rocm7.1:latest`**: Ollama with ROCm 7.1 backend for LLM inference
-- **`getterup/stable-diffusion.cpp-rocm7.1:gfx1151`**: Stable Diffusion with ROCm 7.1 acceleration
-- **`getterup/comfyui:rocm7.1`**: ComfyUI with ROCm 7.1 support
+- **`getterup/ollama-rocm7.2:latest`**: Ollama with ROCm 7.2 backend for LLM inference
+- **`getterup/stable-diffusion.cpp-rocm7.2:gfx1151`**: Stable Diffusion with ROCm 7.2 acceleration
+- **`getterup/comfyui:rocm7.2`**: ComfyUI with ROCm 7.2 support
 - **`ghcr.io/open-webui/open-webui:main`**: Web interface for Ollama
 
 ### What's Included
 These prebuilt images come with:
-- ROCm 7.1 runtime libraries
+- ROCm 7.2 runtime libraries
 - GPU-specific optimizations
 - Performance tuning for inference workloads
 - Ready-to-run configurations
 
 ### Build Process (Optional)
 The automated build script can create custom images with:
-- ROCm 7.1 runtime libraries
+- ROCm 7.2 runtime libraries
 - GPU-specific optimizations
 - Performance tuning for inference workloads
 
@@ -255,9 +255,9 @@ docker exec ollama rocminfo | grep "Compute Unit"
 rocm-automated/
 ├── build.sh                              # Automated build script
 ├── docker-compose.yaml                   # Service orchestration
-├── Dockerfile.rocm-7.1                   # Base ROCm image
-├── Dockerfile.ollama-rocm-7.1            # Ollama with ROCm
-├── Dockerfile.stable-diffusion.cpp-rocm7.1-gfx1151  # Stable Diffusion
+├── Dockerfile.rocm-7.2                   # Base ROCm image
+├── Dockerfile.ollama-rocm-7.2            # Ollama with ROCm
+├── Dockerfile.stable-diffusion.cpp-rocm7.2-gfx1151  # Stable Diffusion
 ├── ollama/                               # Ollama data directory
 └── stable-diffusion.cpp/                # SD model storage
 ```
@@ -291,7 +291,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🏷️ Version History
 
-- **v1.0.0**: Initial release with ROCm 7.1 support
+- **v1.0.0**: Initial release with ROCm 7.2 support
 - **v1.1.0**: Added Ollama integration and multi-GPU support
 - **v1.2.0**: Performance optimizations and Stable Diffusion support
 
