@@ -7,8 +7,8 @@ on:
   workflow_dispatch: # Allow manual triggering
 
 env:
-  REGISTRY: docker.io
-  REGISTRY_USER: getterup
+  REGISTRY: ghcr.io
+  REGISTRY_USER: ${{ github.repository_owner }}
 
 jobs:
   check-base-images:

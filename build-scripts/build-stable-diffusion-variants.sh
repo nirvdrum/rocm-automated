@@ -13,7 +13,7 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Configuration
-REGISTRY="docker.io/getterup"
+REGISTRY="ghcr.io/nirvdrum"
 BASE_IMAGE_NAME="stable-diffusion-cpp"
 Dockerfiles_DIR="./Dockerfiles"
 

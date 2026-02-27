@@ -83,20 +83,18 @@ Add these secrets in your GitHub repository settings:
 
 | Secret | Description | Required For |
 |--------|-------------|--------------|
-| `DOCKER_PASSWORD` | Docker Hub password/token | All workflows that push images |
+| `GITHUB_TOKEN` | GitHub token (automatically provided) | All workflows that push images |
 
 ## 🚀 Setup Instructions
 
-1. **Configure Docker Hub Access**:
-   ```bash
-   # Create a Docker Hub access token
-   # Go to: https://hub.docker.com/settings/security
-   # Add it as DOCKER_PASSWORD secret in GitHub
-   ```
+1. **Configure GitHub Container Registry Access**:
+   - `GITHUB_TOKEN` is automatically provided in GitHub Actions workflows
+   - For local use, create a personal access token with `write:packages` scope
+   - See: https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry
 
 2. **Update Registry Settings**:
    - Edit the `REGISTRY_USER` environment variable in workflow files
-   - Change from `getterup` to your Docker Hub username
+   - Change from `nirvdrum` to your GitHub username
 
 3. **Enable Workflows**:
    - Workflows are automatically enabled when you push them to your repository
@@ -199,19 +197,19 @@ gh workflow run security-scan-pure-shell.yml
 - Failed builds will show detailed logs
 - Security scan results appear in the Security tab
 
-### Docker Hub
-- Images are automatically pushed to Docker Hub
-- Check pull counts and popularity metrics
+### GitHub Container Registry
+- Images are automatically pushed to GitHub Container Registry (ghcr.io)
+- View packages at https://github.com/nirvdrum/rocm-automated/pkgs
 - Monitor for automated security scans
 
 ## 🔍 Troubleshooting
 
 ### Common Issues
 
-1. **Docker Hub Authentication Failed**
-   - Verify `DOCKER_PASSWORD` secret is set
+1. **GitHub Container Registry Authentication Failed**
+   - Verify `GITHUB_TOKEN` has `write:packages` permission
    - Check that the token has push permissions
-   - Ensure `REGISTRY_USER` matches your Docker Hub username
+   - Ensure `REGISTRY_USER` matches your GitHub username
 
 2. **Build Failures**
    - Check Dockerfile syntax

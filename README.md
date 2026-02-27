@@ -83,9 +83,9 @@ docker-compose up -d
 ## 🐳 Docker Images
 
 ### Available Prebuilt Images
-- **`getterup/ollama-rocm7.2:latest`**: Ollama with ROCm 7.2 backend for LLM inference
-- **`getterup/stable-diffusion.cpp-rocm7.2:gfx1151`**: Stable Diffusion with ROCm 7.2 acceleration
-- **`getterup/comfyui:rocm7.2`**: ComfyUI with ROCm 7.2 support
+- **`ghcr.io/nirvdrum/ollama-rocm7.2:latest`**: Ollama with ROCm 7.2 backend for LLM inference
+- **`ghcr.io/nirvdrum/stable-diffusion.cpp-rocm7.2:gfx1151`**: Stable Diffusion with ROCm 7.2 acceleration
+- **`ghcr.io/nirvdrum/comfyui-rocm7.2:latest`**: ComfyUI with ROCm 7.2 support
 - **`ghcr.io/open-webui/open-webui:main`**: Web interface for Ollama
 
 ### What's Included

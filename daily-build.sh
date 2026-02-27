@@ -15,8 +15,8 @@
 #   --base-only         Build only base images (skip GPU variants)
 #   --variants-only     Build only GPU variants (skip base images)
 #   --gfx-arch <arch>   Build specific GPU architecture variant
-#   --registry <url>    Registry URL (default: docker.io)
-#   --user <username>   Registry username (default: getterup)
+#   --registry <url>    Registry URL (default: ghcr.io)
+#   --user <username>   Registry username (default: nirvdrum)
 #   --help              Show this help message
 #
 # Examples:
@@ -29,8 +29,8 @@ set -e  # Exit on error
 set -o pipefail  # Catch errors in pipes
 
 # Default configuration
-REGISTRY="${REGISTRY:-docker.io}"
-REGISTRY_USER="${REGISTRY_USER:-getterup}"
+REGISTRY="${REGISTRY:-ghcr.io}"
+REGISTRY_USER="${REGISTRY_USER:-nirvdrum}"
 PUSH_IMAGES=false
 NO_CACHE=false
 BUILD_BASE=true
@@ -128,8 +128,8 @@ Options:
     --base-only         Build only base images (skip GPU variants)
     --variants-only     Build only GPU variants (skip base images)
     --gfx-arch <arch>   Build specific GPU architecture variant
-    --registry <url>    Registry URL (default: docker.io)
-    --user <username>   Registry username (default: getterup)
+    --registry <url>    Registry URL (default: ghcr.io)
+    --user <username>   Registry username (default: nirvdrum)
     --no-emoji          Disable emoji in output
     --help              Show this help message
 
@@ -152,7 +152,8 @@ Examples:
 Environment Variables:
     REGISTRY        Registry URL (overridden by --registry)
     REGISTRY_USER   Registry username (overridden by --user)
-    DOCKER_PASSWORD Docker registry password (for pushing)
+    CR_PAT          GitHub Container Registry personal access token (for pushing)
+                    Or use GITHUB_TOKEN in CI environments
 
 EOF
     exit 0
@@ -226,12 +227,12 @@ login_registry() {
     if [ "$PUSH_IMAGES" = true ]; then
         print_header "Logging into Registry"
         
-        if [ -z "${DOCKER_PASSWORD}" ]; then
-            print_warning "DOCKER_PASSWORD not set, prompting for password..."
+        if [ -z "${CR_PAT}" ]; then
+            print_warning "CR_PAT not set, prompting for password..."
             docker login "$REGISTRY" -u "$REGISTRY_USER"
         else
             print_info "Logging in to ${REGISTRY}..."
-            echo "${DOCKER_PASSWORD}" | docker login "$REGISTRY" -u "$REGISTRY_USER" --password-stdin
+            echo "${CR_PAT}" | docker login "$REGISTRY" -u "$REGISTRY_USER" --password-stdin
         fi
         
         print_success "Logged in to ${REGISTRY}"

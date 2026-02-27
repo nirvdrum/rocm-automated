@@ -18,8 +18,8 @@ on:
         type: boolean
 
 env:
-  REGISTRY: docker.io
-  REGISTRY_USER: getterup
+  REGISTRY: ghcr.io
+  REGISTRY_USER: ${{ github.repository_owner }}
   
 jobs:
   prepare:
@@ -308,13 +308,13 @@ jobs:
         echo "✅ Docker Buildx setup completed"
       shell: bash
         
-    - name: Log in to Docker Hub
+    - name: Log in to GitHub Container Registry
       if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.push_images == 'true')
       run: |
-        echo "🔐 Logging into Docker Hub..."
-        echo "${{ secrets.DOCKER_PASSWORD }}" | docker login ${{ env.REGISTRY }} -u ${{ env.REGISTRY_USER }} --password-stdin
+        echo "🔐 Logging into GitHub Container Registry..."
+        echo "${{ secrets.GITHUB_TOKEN }}" | docker login ${{ env.REGISTRY }} -u ${{ env.REGISTRY_USER }} --password-stdin
       shell: bash
-        
+
     - name: Build and push Docker image
       run: |
         echo "🏗️ Building ${{ matrix.image.name }}..."
@@ -549,11 +549,11 @@ jobs:
         echo "✅ Docker Buildx setup completed for ${{ matrix.gfx_arch }}"
       shell: bash
         
-    - name: Log in to Docker Hub
+    - name: Log in to GitHub Container Registry
       if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.push_images == 'true')
       run: |
-        echo "🔐 Logging into Docker Hub for ${{ matrix.gfx_arch }}..."
-        echo "${{ secrets.DOCKER_PASSWORD }}" | docker login ${{ env.REGISTRY }} -u ${{ env.REGISTRY_USER }} --password-stdin
+        echo "🔐 Logging into GitHub Container Registry for ${{ matrix.gfx_arch }}..."
+        echo "${{ secrets.GITHUB_TOKEN }}" | docker login ${{ env.REGISTRY }} -u ${{ env.REGISTRY_USER }} --password-stdin
       shell: bash
         
     - name: Build and push GPU variant image

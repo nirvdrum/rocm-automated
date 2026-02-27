@@ -11,8 +11,8 @@ on:
       - '.github/workflows/**'
 
 env:
-  REGISTRY: docker.io
-  REGISTRY_USER: getterup
+  REGISTRY: ghcr.io
+  REGISTRY_USER: ${{ github.repository_owner }}
 
 jobs:
   dockerfile-security-scan:

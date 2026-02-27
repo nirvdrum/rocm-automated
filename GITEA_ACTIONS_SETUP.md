@@ -64,7 +64,7 @@ Configure these secrets in your Gitea repository settings (`Settings > Secrets`)
 
 | Secret Name | Description | Example |
 |-------------|-------------|---------|
-| `DOCKER_PASSWORD` | Docker Hub password or token | `dckr_pat_...` |
+| `CR_PAT` | GitHub Container Registry personal access token | `ghp_...` |
 
 ## 🚀 Getting Started
 
@@ -86,8 +86,8 @@ Edit the workflow files to match your setup:
 
 ```yaml
 env:
-  REGISTRY: docker.io
-  REGISTRY_USER: your-dockerhub-username  # Change this
+  REGISTRY: ghcr.io
+  REGISTRY_USER: your-github-username  # Change this
 ```
 
 ### 3. Test the Workflows
@@ -244,7 +244,7 @@ yamllint .github/workflows/daily-build-gitea.yml
 - View workflow runs and logs
 
 ### Build Artifacts
-Currently, the workflows push directly to Docker Hub. To save build artifacts in Gitea:
+Currently, the workflows push directly to GitHub Container Registry. To save build artifacts in Gitea:
 
 ```yaml
 - name: Save build logs
@@ -261,7 +261,7 @@ Currently, the workflows push directly to Docker Hub. To save build artifacts in
 ## 🔧 Advanced Configuration
 
 ### Private Registry
-To use a private Docker registry:
+To use a private container registry:
 
 ```yaml
 env:
@@ -271,7 +271,7 @@ env:
 # In the login step:
 - name: Log in to Private Registry
   run: |
-    echo "${{ secrets.REGISTRY_PASSWORD }}" | docker login ${{ env.REGISTRY }} -u ${{ env.REGISTRY_USER }} --password-stdin
+    echo "${{ secrets.CR_PAT }}" | docker login ${{ env.REGISTRY }} -u ${{ env.REGISTRY_USER }} --password-stdin
 ```
 
 ### Multi-Platform Builds

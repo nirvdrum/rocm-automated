@@ -14,7 +14,7 @@ BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
 # Configuration
-REGISTRY="docker.io/getterup"
+REGISTRY="ghcr.io/nirvdrum"
 FEDORA_IMAGE="fedora-rocm7.2"
 OLLAMA_IMAGE="ollama-rocm7.2"
 COMFYUI_IMAGE="comfyui-rocm7.2"
@@ -140,6 +140,6 @@ echo ""
 echo -e "${GREEN}🎉 All images built and pushed successfully! 🎉${NC}"
 echo ""
 echo -e "${CYAN}Images available at:${NC}"
-echo -e "  • https://hub.docker.com/r/getterup/${FEDORA_IMAGE}"
-echo -e "  • https://hub.docker.com/r/getterup/${OLLAMA_IMAGE}"
+echo -e "  • https://github.com/nirvdrum/rocm-automated/pkgs/container/${FEDORA_IMAGE}"
+echo -e "  • https://github.com/nirvdrum/rocm-automated/pkgs/container/${OLLAMA_IMAGE}"
 echo ""

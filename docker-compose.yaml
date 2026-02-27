@@ -29,7 +29,7 @@ services:
     security_opt:
       - "label=disable"
   ollama:
-    image: getterup/ollama-rocm7.2:latest
+    image: ghcr.io/nirvdrum/ollama-rocm7.2:latest
     container_name: ollama
     ports:
       - "11434:11434"
@@ -65,7 +65,7 @@ services:
       - seccomp=unconfined
       - label=disable
   stable-diffusion.cpp:
-    image: getterup/stable-diffusion.cpp-rocm7.2:gfx1151
+    image: ghcr.io/nirvdrum/stable-diffusion.cpp-rocm7.2:gfx1151
     container_name: stable-diffusion.cpp
     ports:
       - "7860:7860"
@@ -101,7 +101,7 @@ services:
       - seccomp=unconfined
       - label=disable
   comfyui:
-    image: docker.io/getterup/comfyui-rocm7.2:latest
+    image: ghcr.io/nirvdrum/comfyui-rocm7.2:latest
     container_name: comfyui
     environment:
       - HIP_VISIBLE_DEVICES=0
